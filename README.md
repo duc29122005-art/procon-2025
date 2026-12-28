@@ -24,13 +24,13 @@ Một ứng dụng GUI để giải bài toán Procon 2025 - tối ưu hóa số
 
 ```
 Bảng ban đầu:        Sau khi xoay 2×2:
-6  3  4  0           6  7  4  0
-1  5  3  5    →      1  5  3  5
-2  7  0  6           2  0  3  6
+6  3  4  0           1  6  4  0
+1  5  3  5    →      5  3  3  5
+2  7  0  6           2  7  0  6
 1  2  7  4           1  2  7  4
 ```
 
-Trong ví dụ trên, sau khi xoay bảng con 2×2 ở vị trí (1,1), số `7` tại (1,1) và (2,1) trở thành kề nhau tạo thành cặp đôi.
+Trong ví dụ trên, sau khi xoay bảng con 2×2 ở vị trí (1,1), số `3` tại (2,2) và (2,3) trở thành kề nhau tạo thành cặp đôi.
 
 **Đề bài đầy đủ**: Xem file ảnh trong [docs/](docs/) folder (problem_page1.png - problem_page4.png)
 
