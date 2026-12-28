@@ -1,6 +1,6 @@
 # Puzzle Solver GUI - Procon 2025
 
-> 🏆 **Giải Nhất Procon Quốc Gia 2025**
+> 🏆 **Giải Nhất Procon Quốc Gia 2025** 
 > 🏆 **Hạng 7 Naprock Procon Quốc Tế 2026**
 
 Một ứng dụng GUI để giải bài toán Procon 2025 - tối ưu hóa số lượng cặp số liền kề trong ma trận bằng các phép xoay.
