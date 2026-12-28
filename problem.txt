@@ -1,0 +1,85 @@
+Tóm tắt đề Procon 2025 (Competition Section) - Bản dịch tiếng Việt
+
+1. Mô tả bài toán
+
+Ta có bảng số vuông B kích thước n × n, với:
+- 4 ≤ n ≤ 24 và n là số chẵn.
+- Mỗi ô chứa một số tự nhiên trong đoạn [0, n*n/2 − 1].
+- Mỗi số trong đoạn trên xuất hiện đúng 2 lần trong toàn bộ bảng.
+- Các ô được đánh tọa độ (x, y) với x, y bắt đầu từ 0 (x là hàng từ trên xuống, y là cột từ trái sang).
+
+Cặp đôi:
+- Cặp đôi là hai ô kề nhau (chung cạnh) chứa cùng một giá trị.
+- Hai ô có thể kề theo chiều ngang hoặc chiều dọc.
+
+Phép biến đổi (nước đi):
+- Một nước đi là:
+  + Chọn một hình vuông con k × k (2 ≤ k ≤ n) nằm hoàn toàn trong bảng.
+  + Xoay hình vuông con đó 90° theo chiều kim đồng hồ.
+- Không được chọn k = 1. Nếu có bất kỳ phép biến đổi nào không hợp lệ, toàn bộ lời giải sẽ bị coi là không hợp lệ.
+
+Mục tiêu:
+- Từ bảng số ban đầu B, bạn được phép thực hiện một dãy các phép xoay (số lượng tùy ý).
+- Mục tiêu là tạo ra bảng cuối cùng có số lượng cặp đôi nhiều nhất có thể.
+- Trường hợp lý tưởng là có n*n/2 − 1 cặp đôi.
+
+2. Định dạng input (đề bài)
+
+Đề bài được cho dưới dạng JSON, ví dụ:
+
+{
+  "startsAt": 1743489020,
+  "problem": {
+    "field": {
+      "size": 4,
+      "entities": [
+        [6, 3, 4, 0],
+        [1, 5, 3, 5],
+        [2, 7, 0, 6],
+        [1, 2, 7, 4]
+      ]
+    }
+  }
+}
+
+Giải thích:
+- "startsAt": thời gian UNIX khi trận đấu bắt đầu (hoặc 0 nếu chưa ấn định).
+- "problem.field.size": kích thước n của bảng.
+- "problem.field.entities": ma trận n×n các giá trị của ô, liệt kê theo từng hàng.
+
+3. Định dạng output (lời giải)
+
+Lời giải cũng là JSON, ví dụ:
+
+{
+  "ops": [
+    { "x": 0, "y": 0, "n": 2 },
+    { "x": 2, "y": 2, "n": 2 }
+  ]
+}
+
+Trong đó:
+- "ops": danh sách các phép biến đổi, theo đúng thứ tự thực hiện.
+- Mỗi phép biến đổi gồm:
+  + "x": chỉ số hàng của ô góc trên bên trái của hình vuông con.
+  + "y": chỉ số cột của ô góc trên bên trái của hình vuông con.
+  + "n": kích thước hình vuông con (k).
+
+Nếu có một phép trong "ops" không hợp lệ (vượt ra ngoài bảng, n < 2, n > size, v.v.) thì toàn bộ lời giải sẽ bị coi là không hợp lệ.
+
+4. Thể thức thi đấu (tóm tắt)
+
+- Các đội dùng HTTP:
+  + GET để lấy đề (JSON như trên).
+  + POST để gửi lời giải (JSON chứa "ops").
+- Mỗi trận kéo dài khoảng 5 phút, có một bảng số cố định.
+- Mỗi đội được nộp tối đa 30 lần, server trả về trạng thái chấp nhận hoặc lỗi định dạng.
+- Sau khi hết thời gian, lời giải hợp lệ cuối cùng của mỗi đội được dùng để chấm điểm.
+
+5. Cách chọn đội chiến thắng
+
+Thứ tự ưu tiên:
+1. Đội có số lượng cặp đôi lớn hơn thắng.
+2. Nếu số cặp đôi bằng nhau, đội có số nước đi (số phép biến đổi) ít hơn thắng.
+3. Nếu vẫn bằng nhau, đội có lời giải được nộp sớm hơn thắng.
+4. Nếu vẫn không phân định được, có thể tung đồng xu hoặc tuyên bố hòa.

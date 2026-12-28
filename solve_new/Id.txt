@@ -1,0 +1,13 @@
+ý tưởng này là ta sẽ hạn chế dùng dùng bước ghép cặp trước rồi mới xoay vào vị trí
+mặc định đã tạo mà ta sẽ ưu tiên 1 phép xoay vào thẳng vị trí mặc định đã tạo
+ta sẽ tạo ra 3 trường hợp
+trường hợp 1: 
++) ta sẽ kiểm tra xem có thể dùng 1 phép xoay duy nhất để đưa được từ 1 cặp trở lên
+vào thẳng vị trí đích hay không nếu không ta chuyển sang trường hợp 2
+trường hợp 2:
++) ta sẽ căn cứ vào độ cao của cột ở đây ví dụ bảng 24 thì cột sẽ có độ cao là 12 và cột đấy nằm ở chính giữa.
+ta có 1 công thức là độ cao ban đầu trừ đi độ cao hiện tại nếu là số chẵn thì ra sẽ chọn cái ô vuông
+có kích thước như thế rồi chọn cạnh bên phải cũng tạo ra các vị trí lý tưởng nằm ở giữa nhưng cột lúc này sẽ nằm ngang và 
+ta cũng chỉ xét xem có 1 phép xoay nào đưa được cặp vào vị trí đấy không rồi cột cũng sẽ dài ra theo chiều ngang
+lúc này nếu không còn cặp nào nữa ta sẽ xoay đúng cái ô vuông đấy 1 lần thì lúc này sẽ tối ưu vừa có nhiều cặp lại ít bước
++) trường hợp 3: ta sẽ xoay như bình thường
